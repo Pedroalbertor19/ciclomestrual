@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🌸 Calendário Menstrual • Saúde & Bem-estar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ========== VARIÁVEIS DOS TEMAS (14 opções) ========== */
+        /* Tema 1 - Rosa Floral (padrão) */
+        body.theme-rosa {
+            --bg-gradient-start: #fff5f8;
+            --bg-gradient-end: #ffe9f0;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --rose-50: #fff1f2;
+            --rose-100: #ffe4e6;
+            --rose-200: #fecdd3;
+            --rose-300: #fda4af;
+            --rose-400: #fb7185;
+            --rose-500: #f43f5e;
+            --rose-600: #e11d48;
+            --rose-700: #be123c;
+            --green-100: #dcfce7;
+            --green-300: #86efac;
+            --orange-400: #fb923c;
+            --blue-500: #3b82f6;
+            --accent-gradient: linear-gradient(135deg, #f43f5e, #fda4af);
+        }
+        /* Tema 2 - Lavanda */
+        body.theme-lavanda {
+            --bg-gradient-start: #f6f2ff;
+            --bg-gradient-end: #f0eaff;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --rose-50: #f3e8ff;
+            --rose-100: #e9d5ff;
+            --rose-200: #d8b4fe;
+            --rose-300: #c084fc;
+            --rose-400: #a855f7;
+            --rose-500: #9333ea;
+            --rose-600: #7e22ce;
+            --rose-700: #6b21a5;
+            --green-100: #dcfce7;
+            --green-300: #86efac;
+            --orange-400: #fb923c;
+            --blue-500: #3b82f6;
+            --accent-gradient: linear-gradient(135deg, #9333ea, #c084fc);
+        }
+        /* Tema 3 - Menta */
+        body.theme-menta {
+            --bg-gradient-start: #e6faf5;
+            --bg-gradient-end: #d1f0e8;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --rose-50: #ccfbf1;
+            --rose-100: #99f6e4;
+            --rose-200: #5eead4;
+            --rose-300: #2dd4bf;
+            --rose-400: #14b8a6;
+            --rose-500: #0d9488;
+            --rose-600: #0f766e;
+            --rose-700: #115e59;
+            --green-100: #dcfce7;
+            --green-300: #86efac;
+            --orange-400: #fb923c;
+            --blue-500: #3b82f6;
+            --accent-gradient: linear-gradient(135deg, #14b8a6, #5eead4);
+        }
+        /* Tema 4 - Pêssego */
+        body.theme-pessego {
+            --bg-gradient-start: #fff3ed;
+            --bg-gradient-end: #ffe6dc;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --rose-50: #ffedd5;
+            --rose-100: #fed7aa;
+            --rose-200: #fdba74;
+            --rose-300: #fb923c;
+            --rose-400: #f97316;
+            --rose-500: #ea580c;
+            --rose-600: #c2410c;
+            --rose-700: #9a3412;
+            --green-100: #f0fdf4;
+            --green-300: #86efac;
+            --orange-400: #f97316;
+            --blue-500: #3b82f6;
+            --accent-gradient: linear-gradient(135deg, #f97316, #fed7aa);
+        }
+        /* Tema 5 - Cereja */
+        body.theme-cereja {
+            --bg-gradient-start: #fef2f2;
+            --bg-gradient-end: #fee2e2;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --rose-50: #fef2f2;
+            --rose-100: #fee2e2;
+            --rose-200: #fecaca;
+            --rose-300: #fca5a5;
+            --rose-400: #f87171;
+            --rose-500: #ef4444;
+            --rose-600: #dc2626;
+            --rose-700: #b91c1c;
+            --green-100: #dcfce7;
+            --green-300: #86efac;
+            --orange-400: #fb923c;
+            --blue-500: #3b82f6;
+            --accent-gradient: linear-gradient(135deg, #ef4444, #fca5a5);
+        }
+        /* Tema 6 - Azul Celeste */
+        body.theme-azul {
+            --bg-gradient-start: #f0f9ff;
+            --bg-gradient-end: #e0f2fe;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --rose-50: #e0f2fe;
+            --rose-100: #bae6fd;
+            --rose-200: #7dd3fc;
+            --rose-300: #38bdf8;
+            --rose-400: #0ea5e9;
+            --rose-500: #0284c7;
+            --rose-600: #0369a1;
+            --rose-700: #075985;
+            --green-100: #dcfce7;
+            --green-300: #86efac;
+            --orange-400: #fb923c;
+            --blue-500: #0ea5e9;
+            --accent-gradient: linear-gradient(135deg, #0284c7, #7dd3fc);
+        }
+        /* Tema 7 - Amarelo Solar */
+        body.theme-amarelo {
+            --bg-gradient-start: #fefce8;
+            --bg-gradient-end: #fef9c3;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --rose-50: #fef9c3;
+            --rose-100: #fef08a;
+            --rose-200: #fde047;
+            --rose-300: #facc15;
+            --rose-400: #eab308;
+            --rose-500: #ca8a04;
+            --rose-600: #a16207;
+            --rose-700: #854d0e;
+            --green-100: #dcfce7;
+            --green-300: #86efac;
+            --orange-400: #f97316;
+            --blue-500: #3b82f6;
+            --accent-gradient: linear-gradient(135deg, #eab308, #fef08a);
+        }
+        /* Tema 8 - Violeta */
+        body.theme-violeta {
+            --bg-gradient-start: #faf5ff;
+            --bg-gradient-end: #f3e8ff;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --rose-50: #f3e8ff;
+            --rose-100: #e9d5ff;
+            --rose-200: #d8b4fe;
+            --rose-300: #c084fc;
+            --rose-400: #a855f7;
+            --rose-500: #8b5cf6;
+            --rose-600: #7c3aed;
+            --rose-700: #6d28d9;
+            --green-100: #dcfce7;
+            --green-300: #86efac;
+            --orange-400: #fb923c;
+            --blue-500: #3b82f6;
+            --accent-gradient: linear-gradient(135deg, #8b5cf6, #c084fc);
+        }
+        /* Tema 9 - Coral */
+        body.theme-coral {
+            --bg-gradient-start: #fff5f0;
+            --bg-gradient-end: #ffe8e0;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --rose-50: #ffe8e0;
+            --rose-100: #ffd6c2;
+            --rose-200: #ffb38b;
+            --rose-300: #ff9064;
+            --rose-400: #ff6b3d;
+            --rose-500: #f45d2e;
+            --rose-600: #e04e1f;
+            --rose-700: #c43d12;
+            --green-100: #dcfce7;
+            --green-300: #86efac;
+            --orange-400: #f97316;
+            --blue-500: #3b82f6;
+            --accent-gradient: linear-gradient(135deg, #f45d2e, #ffb38b);
+        }
+        /* Tema 10 - Verde Floresta */
+        body.theme-verde {
+            --bg-gradient-start: #f0fdf4;
+            --bg-gradient-end: #dcfce7;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --rose-50: #dcfce7;
+            --rose-100: #bbf7d0;
+            --rose-200: #86efac;
+            --rose-300: #4ade80;
+            --rose-400: #22c55e;
+            --rose-500: #16a34a;
+            --rose-600: #15803d;
+            --rose-700: #166534;
+            --green-100: #dcfce7;
+            --green-300: #86efac;
+            --orange-400: #fb923c;
+            --blue-500: #3b82f6;
+            --accent-gradient: linear-gradient(135deg, #16a34a, #86efac);
+        }
+        /* Tema 11 - Lavanda Clara */
+        body.theme-lavanda-clara {
+            --bg-gradient-start: #f8f4ff;
+            --bg-gradient-end: #f0eaff;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --rose-50: #f5f0ff;
+            --rose-100: #ede3ff;
+            --rose-200: #e0d0ff;
+            --rose-300: #cbb2ff;
+            --rose-400: #b892ff;
+            --rose-500: #a56eff;
+            --rose-600: #8f4eff;
+            --rose-700: #7a36e6;
+            --green-100: #dcfce7;
+            --green-300: #86efac;
+            --orange-400: #fb923c;
+            --blue-500: #3b82f6;
+            --accent-gradient: linear-gradient(135deg, #a56eff, #e0d0ff);
+        }
+        /* Tema 12 - Pétala Rosa Claro */
+        body.theme-petala {
+            --bg-gradient-start: #fef2f8;
+            --bg-gradient-end: #fde7f2;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --rose-50: #fdf2f8;
+            --rose-100: #fce7f3;
+            --rose-200: #fbcfe8;
+            --rose-300: #f9a8d4;
+            --rose-400: #f472b6;
+            --rose-500: #ec4899;
+            --rose-600: #db2777;
+            --rose-700: #be185d;
+            --green-100: #dcfce7;
+            --green-300: #86efac;
+            --orange-400: #fb923c;
+            --blue-500: #3b82f6;
+            --accent-gradient: linear-gradient(135deg, #ec4899, #f9a8d4);
+        }
+        /* Tema 13 - Caramelo */
+        body.theme-caramelo {
+            --bg-gradient-start: #fff7ed;
+            --bg-gradient-end: #ffedd5;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --rose-50: #ffedd5;
+            --rose-100: #fed7aa;
+            --rose-200: #fdba74;
+            --rose-300: #fb923c;
+            --rose-400: #f97316;
+            --rose-500: #ea580c;
+            --rose-600: #c2410c;
+            --rose-700: #9a3412;
+            --green-100: #dcfce7;
+            --green-300: #86efac;
+            --orange-400: #f97316;
+            --blue-500: #3b82f6;
+            --accent-gradient: linear-gradient(135deg, #ea580c, #fdba74);
+        }
+        /* Tema 14 - Abóbora */
+        body.theme-abobora {
+            --bg-gradient-start: #fff1e6;
+            --bg-gradient-end: #ffe0cc;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --rose-50: #ffe0cc;
+            --rose-100: #ffccaa;
+            --rose-200: #ffb388;
+            --rose-300: #ff9966;
+            --rose-400: #ff8044;
+            --rose-500: #f26622;
+            --rose-600: #d9561a;
+            --rose-700: #bf4712;
+            --green-100: #dcfce7;
+            --green-300: #86efac;
+            --orange-400: #f97316;
+            --blue-500: #3b82f6;
+            --accent-gradient: linear-gradient(135deg, #f26622, #ffb388);
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px 20px 100px;
+            color: #334155;
+            line-height: 1.5;
+            position: relative;
+            transition: background 0.3s ease;
+        }
+
+        /* Wallpaper de florais grandes */
+        body::before {
+            content: "🌸🌼🌻🌺🌷🌸🌼🌻🌺🌷🌸🌼🌻🌺🌷🌸🌼🌻🌺🌷";
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            font-size: clamp(80px, 20vw, 180px);
+            white-space: pre-wrap;
+            text-align: center;
+            line-height: 1.2;
+            color: var(--rose-200);
+            opacity: 0.2;
+            pointer-events: none;
+            z-index: 0;
+            font-weight: normal;
+            letter-spacing: 30px;
+            transform: rotate(-5deg) scale(1.2);
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 1000px;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Header sem seletor de tema (agora nas configurações) */
+        .app-header {
+            text-align: center;
+            padding: 20px 20px;
+            background: var(--card-bg);
+            backdrop-filter: blur(8px);
+            border-radius: 48px;
+            border: 1px solid rgba(244, 63, 94, 0.2);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        }
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 2px;
+            animation: float 3s ease-in-out infinite;
+            display: inline-block;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        .app-header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--rose-700);
+            letter-spacing: -0.3px;
+        }
+        .subtitle {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(4px);
+            border-radius: 28px;
+            padding: 20px 22px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--rose-200);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 24px;
+            align-items: start;
+        }
+        @media (max-width: 850px) {
+            .main-layout { grid-template-columns: 1fr; }
+        }
+
+        /* calendário e demais estilos (mantidos funcionais) */
+        .calendar-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            gap: 8px;
+        }
+        .calendar-nav button {
+            background: var(--rose-50);
+            border: 1px solid var(--rose-200);
+            color: var(--rose-600);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: 0.2s;
+        }
+        .calendar-nav button:hover {
+            background: var(--rose-100);
+            transform: scale(1.05);
+        }
+        .nav-btn-today {
+            font-size: 0.75rem !important;
+            width: auto !important;
+            border-radius: 40px !important;
+            padding: 0 14px !important;
+            background: var(--rose-500) !important;
+            color: #fff !important;
+            border: none !important;
+        }
+        .month-year {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--rose-700);
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 40px;
+        }
+        .day-headers {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #64748b;
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+        }
+        .calendar-grid .day-cell {
+            aspect-ratio: 1/1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            background: transparent;
+            border: 2px solid transparent;
+            transition: 0.1s;
+        }
+        .calendar-grid .day-cell:hover {
+            background: var(--rose-50);
+            border-color: var(--rose-200);
+        }
+        .day-cell.period-day {
+            background: var(--rose-500) !important;
+            color: white !important;
+        }
+        .day-cell.fertile-day {
+            background: var(--green-100) !important;
+            border-color: var(--green-300);
+            color: #166534;
+        }
+        .day-cell.ovulation-day {
+            background: #fff7ed !important;
+            border: 3px solid var(--orange-400) !important;
+        }
+        .day-cell.predicted-period {
+            background: var(--rose-100) !important;
+            border: 2px dashed var(--rose-300);
+        }
+        .day-cell.today {
+            border: 2.5px solid var(--blue-500) !important;
+            font-weight: 700;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .stat-item {
+            background: var(--rose-50);
+            border-radius: 20px;
+            padding: 10px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--rose-600);
+        }
+        .toggle-btn {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 40px;
+            padding: 8px 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-risk {
+            background: #fef3c7;
+            border-color: #f59e0b;
+            width: 100%;
+            margin-top: 8px;
+        }
+        .risk-card {
+            padding: 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 10px;
+        }
+        .risk-high { background: #fee2e2; color: #991b1b; }
+        .risk-moderate { background: #fff7ed; color: #9a3412; }
+        .risk-low { background: #f0fdf4; color: #166534; }
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.7rem;
+            margin-top: 12px;
+        }
+        .footer-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid var(--rose-200);
+            display: flex;
+            justify-content: center;
+            z-index: 50;
+        }
+        .footer-nav button {
+            flex: 1;
+            max-width: 200px;
+            background: transparent;
+            border: none;
+            padding: 14px;
+            font-weight: 600;
+            color: #64748b;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+        .footer-nav button.active {
+            color: var(--rose-600);
+        }
+        .toast {
+            position: fixed;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #334155;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            opacity: 0;
+            transition: 0.3s;
+            pointer-events: none;
+            z-index: 200;
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(-10px); }
+        .definition-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .definition-item label { font-weight: 600; color: var(--rose-700); }
+        .definition-item input { width: 80px; padding: 6px; border-radius: 40px; border: 1px solid #e2e8f0; text-align: center; }
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 12px;
+            margin: 16px 0;
+        }
+        .theme-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 8px;
+            border-radius: 20px;
+            background: var(--rose-50);
+            cursor: pointer;
+            transition: 0.2s;
+            border: 2px solid transparent;
+        }
+        .theme-option.active {
+            border-color: var(--rose-500);
+            background: var(--rose-100);
+        }
+        .theme-swatch {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .theme-name {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+        .btn-clear {
+            background: transparent;
+            border: 1px dashed #cbd5e1;
+            padding: 8px 16px;
+            border-radius: 40px;
+            cursor: pointer;
+            margin-top: 16px;
+        }
+        .disclaimer {
+            font-size: 0.7rem;
+            text-align: center;
+            margin-top: 20px;
+            color: #94a3b8;
+        }
+        textarea, .notes-area {
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            padding: 8px 12px;
+            font-family: inherit;
+            width: 100%;
+            resize: vertical;
+        }
+        .symptom-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 8px 0;
+        }
+        .symptom-chip {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 40px;
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+        .symptom-chip.active {
+            background: var(--rose-500);
+            color: white;
+            border-color: var(--rose-500);
+        }
+        .chart-bars {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body class="theme-rosa">
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">🌸</div>
+            <h1>Calendário Menstrual</h1>
+            <p class="subtitle">Acompanhe seu ciclo com carinho</p>
+        </header>
+
+        <div class="tab-content active" id="tabCalendar">
+            <div class="main-layout">
+                <div class="card calendar-card">
+                    <div class="calendar-nav">
+                        <button id="btnPrev">◀</button>
+                        <span class="month-year" id="monthYearLabel"></span>
+                        <button id="btnNext">▶</button>
+                        <button class="nav-btn-today" id="btnToday">Hoje</button>
+                    </div>
+                    <div class="day-headers" id="dayHeaders"></div>
+                    <div class="calendar-grid" id="calendarGrid"></div>
+                    <div class="legend" id="legend"></div>
+                </div>
+                <div class="side-panel">
+                    <div class="card panel-card">
+                        <h3>📊 Resumo do Ciclo</h3>
+                        <div class="stats-grid" id="statsGrid"></div>
+                    </div>
+                    <div class="card panel-card">
+                        <h3>📈 Monitoramento</h3>
+                        <div id="delayContainer"></div>
+                        <div id="chartBars" class="chart-bars"></div>
+                        <div id="regularityContainer"></div>
+                        <div id="healthAlertContainer"></div>
+                    </div>
+                    <div class="card panel-card">
+                        <h3>📝 Detalhes do Dia</h3>
+                        <div class="selected-day-info" id="selectedDayInfo"></div>
+                        <span>Sintomas</span>
+                        <div class="symptom-chips" id="symptomChips"></div>
+                        <div class="toggle-area" style="display:flex; gap:8px; margin:8px 0;">
+                            <button id="btnToggleSex" class="toggle-btn">🔒 Relação desprotegida</button>
+                            <button id="btnTogglePrediction" class="toggle-btn" style="display:none;">🚫 Ignorar previsão</button>
+                        </div>
+                        <button id="btnRiskAnalysis" class="toggle-btn btn-risk">🔍 Calcular Risco de Gravidez</button>
+                        <div id="riskResultArea"></div>
+                        <span>Anotações</span>
+                        <textarea id="notesArea" rows="2" placeholder="Como está se sentindo?"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="tabStats">
+            <div class="stats-page">
+                <div class="card"><h3>📊 Estatísticas Completas</h3><div class="stats-grid" id="statsGridFull"></div></div>
+                <div class="card"><h3>📈 Duração dos Ciclos</h3><div id="chartBarsFull" class="chart-bars"></div></div>
+                <div class="card health-card"><h3>🩺 Análise de Saúde</h3><div id="healthAnalysisContent"></div></div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="tabSettings">
+            <div class="card">
+                <h3>⚙️ Definições Pessoais</h3>
+                <div class="definition-item"><label>📅 Duração média do ciclo (dias)</label><input type="number" id="settingCycleLen" value="28" min="18" max="45"></div>
+                <div class="definition-item"><label>🩸 Duração média do período (dias)</label><input type="number" id="settingPeriodLen" value="5" min="2" max="10"></div>
+                <div class="definition-item"><label>🥚 Dia estimado da ovulação</label><input type="number" id="settingOvulationDay" value="14" min="8" max="20"></div>
+                
+                <h4 style="margin-top: 20px; color: var(--rose-700);">🎨 Temas & Cores</h4>
+                <div class="theme-grid" id="themeGrid"></div>
+                
+                <button class="btn-clear" id="btnClearSettings">🗑️ Limpar todos os dados</button>
+                <div class="disclaimer">🌸 Este aplicativo é uma ferramenta de apoio, não substitui orientação médica.</div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="footer-nav">
+        <button class="active" data-tab="tabCalendar"><span>📅</span> Calendário</button>
+        <button data-tab="tabStats"><span>📊</span> Estatísticas</button>
+        <button data-tab="tabSettings"><span>⚙️</span> Definições</button>
+    </nav>
+    <div class="toast" id="toast"></div>
+
+    <script>
+        (function(){
+            // --- dados e funções do ciclo (preservadas) ---
+            const STORAGE_KEY = 'menstrualCalendarData_v9';
+            const DAY_NAMES = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+            const MONTH_NAMES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+            const SYMPTOM_LIST = [
+                {id:'colicas',label:'🤕 Cólicas'},{id:'dor_cabeca',label:'💢 Dor cabeça'},{id:'fadiga',label:'😴 Fadiga'},
+                {id:'inchaço',label:'🎈 Inchaço'},{id:'humor',label:'🎭 Humor'},{id:'acne',label:'🔴 Acne'},
+                {id:'dor_costas',label:'🔙 Dor costas'},{id:'nausea',label:'🤢 Náusea'},{id:'seios',label:'💗 Seios sensíveis'}
+            ];
+            let state = {
+                periodDays: new Set(), unprotectedSexDays: new Set(), ignoredPredictions: new Set(),
+                symptoms: {}, notes: {}, currentMonth: new Date().getMonth(), currentYear: new Date().getFullYear(),
+                selectedDate: null, settings: { cycleLen: 28, periodLen: 5, ovulationDay: 14 }
+            };
+            const $ = id => document.getElementById(id);
+            const fmt = (y,m,d)=>`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+            const parseKey = k => { let [y,m,d]=k.split('-').map(Number); return {year:y, month:m-1, day:d}; };
+            const displayKey = k => { let {day,month,year}=parseKey(k); return `${day}/${month+1}/${year}`; };
+            const todayKey = () => { let n=new Date(); return fmt(n.getFullYear(), n.getMonth(), n.getDate()); };
+            const addDays = (k,n) => { let {year,month,day}=parseKey(k); let d=new Date(year,month,day); d.setDate(d.getDate()+n); return fmt(d.getFullYear(), d.getMonth(), d.getDate()); };
+            const daysBetween = (a,b) => Math.round((new Date(parseKey(b).year, parseKey(b).month, parseKey(b).day) - new Date(parseKey(a).year, parseKey(a).month, parseKey(a).day))/86400000);
+            function getCycles(){
+                let sorted=[...state.periodDays].sort(); if(!sorted.length) return [];
+                let groups=[], cur=[sorted[0]];
+                for(let i=1;i<sorted.length;i++){ if(daysBetween(sorted[i-1],sorted[i])===1) cur.push(sorted[i]); else { groups.push(cur); cur=[sorted[i]]; } }
+                groups.push(cur);
+                return groups.map((g,i)=>({ periodStart:g[0], periodEnd:g[g.length-1], periodLength:g.length, nextPeriodStart: i+1<groups.length?groups[i+1][0]:null, cycleLength: i+1<groups.length?daysBetween(g[0],groups[i+1][0]):null }));
+            }
+            function avgCycleLenCalc(cycles){ let c=cycles.filter(c=>c.cycleLength!==null); return c.length?Math.round(c.reduce((a,b)=>a+b.cycleLength,0)/c.length):state.settings.cycleLen; }
+            function avgPeriodLenCalc(cycles){ return cycles.length?Math.round(cycles.reduce((a,b)=>a+b.periodLength,0)/cycles.length):state.settings.periodLen; }
+            function predictedNext(cycles,avg){ return cycles.length?addDays(cycles[cycles.length-1].periodStart,avg):null; }
+            function currentCycleInfo(cycles,avg){
+                if(!cycles.length) return null;
+                let last=cycles[cycles.length-1], start=last.periodStart, predNext=addDays(start,avg);
+                let today=todayKey(), ovDayOffset=Math.min(avg-1,Math.max(1,state.settings.ovulationDay));
+                if(today>=start && today<predNext){
+                    let cd=daysBetween(start,today)+1, ov=addDays(start,avg-ovDayOffset), fs=addDays(ov,-5), fe=addDays(ov,2);
+                    return { cycleDay:cd, startKey:start, predictedNext:predNext, ovulationDay:ov, fertileStart:fs, fertileEnd:fe, isActive:true };
+                }
+                let ov=addDays(start,avg-ovDayOffset), fs=addDays(ov,-5), fe=addDays(ov,2);
+                return { cycleDay:daysBetween(start,today)+1, startKey:start, predictedNext:predNext, ovulationDay:ov, fertileStart:fs, fertileEnd:fe, isActive:today<predNext };
+            }
+            function isPredictedDay(key,cycles,avg){
+                if(!cycles.length) return false;
+                let predStart=predictedNext(cycles,avg); if(!predStart) return false;
+                let predEnd=addDays(predStart, avgPeriodLenCalc(cycles)-1);
+                return key>=predStart && key<=predEnd && !state.periodDays.has(key);
+            }
+            function calculatePregnancyRisk(){
+                let selectedKey=state.selectedDate;
+                if(!selectedKey){ $('riskResultArea').innerHTML='<div class="risk-card">📌 Selecione um dia no calendário.</div>'; return; }
+                let cycles=getCycles(), avg=avgCycleLenCalc(cycles), ci=currentCycleInfo(cycles,avg);
+                if(!ci||!ci.isActive){ $('riskResultArea').innerHTML='<div class="risk-card">⚠️ Marque o início da menstruação para análise.</div>'; return; }
+                let isFertile=(selectedKey>=ci.fertileStart && selectedKey<=ci.fertileEnd);
+                let isOvulation=(selectedKey===ci.ovulationDay);
+                let hasSexOnDay=state.unprotectedSexDays.has(selectedKey);
+                let recentSex=false, recentDays=[];
+                for(let i=1;i<=5;i++){ let past=addDays(selectedKey,-i); if(state.unprotectedSexDays.has(past)){ recentSex=true; recentDays.push(past); } }
+                let effectiveExposure=hasSexOnDay||recentSex;
+                let riskLevel='baixo', riskMessage='';
+                if(!effectiveExposure) riskMessage='✅ Nenhuma relação desprotegida. Risco muito baixo.';
+                else {
+                    if(isOvulation||isFertile) { riskLevel='alto'; riskMessage='🔴 ALTO RISCO! Relação dentro do período fértil/ovulação.'; }
+                    else { let diff=Math.abs(daysBetween(selectedKey,ci.ovulationDay)); if(diff<=2) { riskLevel='alto'; riskMessage='🔴 ALTO RISCO! Muito próximo da ovulação.'; }
+                    else if(diff<=5) { riskLevel='moderado'; riskMessage='🟠 RISCO MODERADO.'; }
+                    else { riskLevel='baixo'; riskMessage='🟢 BAIXO RISCO. Fora da janela fértil.'; } }
+                }
+                let riskClass=riskLevel==='alto'?'risk-high':(riskLevel==='moderado'?'risk-moderate':'risk-low');
+                $('riskResultArea').innerHTML=`<div class="risk-card ${riskClass}"><strong>📊 Análise para ${displayKey(selectedKey)}</strong><br>${hasSexOnDay?`• Relação desprotegida neste dia.<br>`:''}${recentSex?`• Relação nos últimos 5 dias: ${recentDays.map(d=>displayKey(d)).join(', ')}<br>`:''}<strong>🥚 Ovulação prevista:</strong> ${displayKey(ci.ovulationDay)}<br><strong>🌸 Período fértil:</strong> ${displayKey(ci.fertileStart)} a ${displayKey(ci.fertileEnd)}<br><strong>⚠️ Risco:</strong> ${riskMessage}<br><small>💡 Estimativa baseada nos dados registrados.</small></div>`;
+            }
+            // Renderização resumida (mantida funcional)
+            function renderCalendar(){
+                let cycles=getCycles(), avg=avgCycleLenCalc(cycles), ci=currentCycleInfo(cycles,avg);
+                let today=todayKey(), {currentMonth,currentYear}=state;
+                $('monthYearLabel').innerText=`${MONTH_NAMES[currentMonth]} ${currentYear}`;
+                let firstDay=new Date(currentYear,currentMonth,1), startDow=firstDay.getDay(), daysInMonth=new Date(currentYear,currentMonth+1,0).getDate();
+                let prevDays=new Date(currentYear,currentMonth,0).getDate(), cells=[];
+                for(let i=startDow-1;i>=0;i--){ let d=prevDays-i, m=currentMonth===0?11:currentMonth-1, y=currentMonth===0?currentYear-1:currentYear; cells.push({key:fmt(y,m,d),day:d,other:true}); }
+                for(let d=1;d<=daysInMonth;d++) cells.push({key:fmt(currentYear,currentMonth,d),day:d,other:false});
+                let rem=42-cells.length, nm=currentMonth===11?0:currentMonth+1, ny=currentMonth===11?currentYear+1:currentYear;
+                for(let d=1;d<=rem;d++) cells.push({key:fmt(ny,nm,d),day:d,other:true});
+                let html='';
+                for(let cell of cells){
+                    let cls='day-cell';
+                    if(cell.other) cls+=' other-month';
+                    if(cell.key===today) cls+=' today';
+                    if(state.periodDays.has(cell.key)) cls+=' period-day';
+                    let isPred=ci && isPredictedDay(cell.key,cycles,avg);
+                    if(!state.periodDays.has(cell.key) && isPred && !state.ignoredPredictions.has(cell.key)) cls+=' predicted-period';
+                    if(ci && !state.periodDays.has(cell.key) && ci.isActive){
+                        if(cell.key===ci.ovulationDay) cls+=' ovulation-day';
+                        else if(cell.key>=ci.fertileStart && cell.key<=ci.fertileEnd) cls+=' fertile-day';
+                    }
+                    let cdNum= (ci?.isActive && cell.key>=ci.startKey && cell.key<ci.predictedNext) ? (daysBetween(ci.startKey,cell.key)+1):null;
+                    let hasSym=state.symptoms[cell.key]?.length>0, hasSex=state.unprotectedSexDays.has(cell.key);
+                    html+=`<div class="${cls}" data-key="${cell.key}" data-other="${cell.other}"><div>${cell.day}</div>${cdNum?`<small style="font-size:0.6rem;">D${cdNum}</small>`:''}${hasSym?'<span class="symptom-dot" style="display:inline-block; width:5px;height:5px;border-radius:50%;background:var(--rose-400);margin-left:2px;"></span>':''}${hasSex?'<span class="sex-dot" style="display:inline-block; width:5px;height:5px;border-radius:50%;background:var(--orange-400);margin-left:2px;"></span>':''}</div>`;
+                }
+                $('calendarGrid').innerHTML=html;
+            }
+            function renderStats(){
+                let cycles=getCycles(), avg=avgCycleLenCalc(cycles), avgP=avgPeriodLenCalc(cycles), pred=predictedNext(cycles,avg), ci=currentCycleInfo(cycles,avg);
+                $('statsGrid').innerHTML=`<div class="stat-item"><div class="stat-value">${avg}</div><div>Ciclo médio</div></div><div class="stat-item"><div class="stat-value">${avgP}</div><div>Período médio</div></div><div class="stat-item"><div class="stat-value">${cycles.length}</div><div>Ciclos</div></div><div class="stat-item"><div class="stat-value">${state.unprotectedSexDays.size}</div><div>Relações</div></div>${ci?.cycleDay?`<div class="stat-full" style="grid-column:1/-1; background:var(--rose-50); padding:8px; border-radius:20px; margin-top:4px;">📅 Dia ${ci.cycleDay} do ciclo</div>`:''}${pred?`<div class="stat-full" style="grid-column:1/-1;">📅 Próximo período: ${displayKey(pred)}</div>`:''}`;
+            }
+            function renderMonitoring(){
+                let cycles=getCycles(), avg=avgCycleLenCalc(cycles), delay=0;
+                let pred=predictedNext(cycles,avg); if(pred && todayKey()>pred && !state.periodDays.has(todayKey())) delay=daysBetween(pred,todayKey());
+                $('delayContainer').innerHTML=delay?`<div class="health-alert">⚠️ Atraso de ${delay} dias</div>`:`<div>✅ Sem atraso</div>`;
+                let lengths=cycles.filter(c=>c.cycleLength).map((c,i)=>({i:i+1,len:c.cycleLength}));
+                if(lengths.length) $('chartBars').innerHTML=lengths.map(l=>`<div style="width:30px;text-align:center"><div style="height:${Math.min(60,l.len)}px;background:var(--rose-300);border-radius:8px 8px 0 0"></div><small>C${l.i}</small><br><small>${l.len}d</small></div>`).join('');
+                else $('chartBars').innerHTML='<div>Registre 2 ciclos</div>';
+                $('healthAlertContainer').innerHTML='<div class="health-tip">🌸 Acompanhe seus sintomas</div>';
+            }
+            function renderDetails(){
+                let k=state.selectedDate;
+                if(k){
+                    let cycles=getCycles(), ci=currentCycleInfo(cycles,avgCycleLenCalc(cycles));
+                    let extra=ci?.isActive && k>=ci.startKey && k<ci.predictedNext?` • Dia ${daysBetween(ci.startKey,k)+1}`:'';
+                    $('selectedDayInfo').innerHTML=`<strong>${displayKey(k)}</strong>${state.periodDays.has(k)?' 🔴 Período':''}${extra}`;
+                } else $('selectedDayInfo').innerHTML='Selecione um dia';
+                let activeSym=(k&&state.symptoms[k])?state.symptoms[k]:[];
+                $('symptomChips').innerHTML=SYMPTOM_LIST.map(s=>`<span class="symptom-chip ${activeSym.includes(s.id)?'active':''}" data-sym="${s.id}">${s.label}</span>`).join('');
+                $('notesArea').value=(k&&state.notes[k])?state.notes[k]:'';
+                let hasSex=k&&state.unprotectedSexDays.has(k);
+                $('btnToggleSex').innerHTML=hasSex?'🔓 Relação desprotegida':'🔒 Relação desprotegida';
+                $('btnToggleSex').classList.toggle('active',hasSex);
+                let cycles2=getCycles(), avg2=avgCycleLenCalc(cycles2);
+                if(k && isPredictedDay(k,cycles2,avg2) && !state.periodDays.has(k)){
+                    $('btnTogglePrediction').style.display='inline-flex';
+                    let ign=state.ignoredPredictions.has(k);
+                    $('btnTogglePrediction').innerHTML=ign?'✅ Restaurar previsão':'🚫 Ignorar previsão';
+                } else $('btnTogglePrediction').style.display='none';
+            }
+            function renderFullStats(){ let cycles=getCycles(); $('statsGridFull').innerHTML=`<div class="stat-item">Ciclo médio: ${avgCycleLenCalc(cycles)}</div><div class="stat-item">Período médio: ${avgPeriodLenCalc(cycles)}</div>`; }
+            function renderAll(){ renderCalendar(); renderStats(); renderMonitoring(); renderDetails(); renderFullStats(); }
+            function saveData(){ localStorage.setItem(STORAGE_KEY,JSON.stringify({periodDays:[...state.periodDays], unprotectedSexDays:[...state.unprotectedSexDays], ignoredPredictions:[...state.ignoredPredictions], symptoms:state.symptoms, notes:state.notes, settings:state.settings})); }
+            function loadData(){ let d=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}'); state.periodDays=new Set(d.periodDays||[]); state.unprotectedSexDays=new Set(d.unprotectedSexDays||[]); state.ignoredPredictions=new Set(d.ignoredPredictions||[]); state.symptoms=d.symptoms||{}; state.notes=d.notes||{}; if(d.settings) state.settings=d.settings; }
+            function showToast(msg){ let t=$('toast'); t.innerText=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2000); }
+
+            // Eventos principais
+            $('calendarGrid').addEventListener('click',e=>{ let cell=e.target.closest('.day-cell'); if(!cell) return; let key=cell.dataset.key, other=cell.dataset.other==='true'; if(other) return; if(state.periodDays.has(key)){ state.periodDays.delete(key); showToast('Período removido'); }else{ state.periodDays.add(key); showToast('Período marcado'); } state.selectedDate=key; saveData(); renderAll(); });
+            $('symptomChips').addEventListener('click',e=>{ let chip=e.target.closest('.symptom-chip'); if(!chip||!state.selectedDate) return; let sym=chip.dataset.sym; let arr=state.symptoms[state.selectedDate]||[]; let idx=arr.indexOf(sym); if(idx>=0) arr.splice(idx,1); else arr.push(sym); if(arr.length) state.symptoms[state.selectedDate]=arr; else delete state.symptoms[state.selectedDate]; saveData(); renderAll(); });
+            $('btnToggleSex').addEventListener('click',()=>{ let k=state.selectedDate; if(!k) return; if(state.unprotectedSexDays.has(k)) state.unprotectedSexDays.delete(k); else state.unprotectedSexDays.add(k); saveData(); renderAll(); });
+            $('btnTogglePrediction').addEventListener('click',()=>{ let k=state.selectedDate; if(!k) return; if(state.ignoredPredictions.has(k)) state.ignoredPredictions.delete(k); else state.ignoredPredictions.add(k); saveData(); renderAll(); });
+            $('notesArea').addEventListener('input',()=>{ let k=state.selectedDate; if(!k) return; let v=$('notesArea').value.trim(); if(v) state.notes[k]=v; else delete state.notes[k]; saveData(); });
+            $('btnRiskAnalysis').addEventListener('click',calculatePregnancyRisk);
+            $('btnPrev').onclick=()=>{ if(state.currentMonth===0){ state.currentMonth=11; state.currentYear--; }else state.currentMonth--; renderAll(); };
+            $('btnNext').onclick=()=>{ if(state.currentMonth===11){ state.currentMonth=0; state.currentYear++; }else state.currentMonth++; renderAll(); };
+            $('btnToday').onclick=()=>{ let n=new Date(); state.currentMonth=n.getMonth(); state.currentYear=n.getFullYear(); state.selectedDate=todayKey(); renderAll(); };
+            $('monthYearLabel').onclick=()=>{ let n=new Date(); state.currentMonth=n.getMonth(); state.currentYear=n.getFullYear(); renderAll(); };
+            $('btnClearSettings').addEventListener('click',()=>{ if(confirm('Limpar todos os dados?')){ state.periodDays.clear(); state.unprotectedSexDays.clear(); state.ignoredPredictions.clear(); state.symptoms={}; state.notes={}; state.selectedDate=todayKey(); state.settings={cycleLen:28,periodLen:5,ovulationDay:14}; saveData(); renderAll(); showToast('Dados limpos'); } });
+            $('settingCycleLen').addEventListener('change',()=>{ state.settings.cycleLen=parseInt($('settingCycleLen').value)||28; saveData(); renderAll(); });
+            $('settingPeriodLen').addEventListener('change',()=>{ state.settings.periodLen=parseInt($('settingPeriodLen').value)||5; saveData(); renderAll(); });
+            $('settingOvulationDay').addEventListener('change',()=>{ state.settings.ovulationDay=parseInt($('settingOvulationDay').value)||14; saveData(); renderAll(); });
+
+            // --- Sistema de temas (14 opções) ---
+            const themes = [
+                { id: 'rosa', name: 'Rosa Floral', swatch: 'linear-gradient(135deg, #f43f5e, #fda4af)' },
+                { id: 'lavanda', name: 'Lavanda', swatch: 'linear-gradient(135deg, #9333ea, #c084fc)' },
+                { id: 'menta', name: 'Menta', swatch: 'linear-gradient(135deg, #14b8a6, #5eead4)' },
+                { id: 'pessego', name: 'Pêssego', swatch: 'linear-gradient(135deg, #f97316, #fed7aa)' },
+                { id: 'cereja', name: 'Cereja', swatch: 'linear-gradient(135deg, #ef4444, #fca5a5)' },
+                { id: 'azul', name: 'Azul Celeste', swatch: 'linear-gradient(135deg, #0284c7, #7dd3fc)' },
+                { id: 'amarelo', name: 'Amarelo Solar', swatch: 'linear-gradient(135deg, #eab308, #fef08a)' },
+                { id: 'violeta', name: 'Violeta', swatch: 'linear-gradient(135deg, #8b5cf6, #c084fc)' },
+                { id: 'coral', name: 'Coral', swatch: 'linear-gradient(135deg, #f45d2e, #ffb38b)' },
+                { id: 'verde', name: 'Verde Floresta', swatch: 'linear-gradient(135deg, #16a34a, #86efac)' },
+                { id: 'lavanda-clara', name: 'Lavanda Clara', swatch: 'linear-gradient(135deg, #a56eff, #e0d0ff)' },
+                { id: 'petala', name: 'Pétala Rosa', swatch: 'linear-gradient(135deg, #ec4899, #f9a8d4)' },
+                { id: 'caramelo', name: 'Caramelo', swatch: 'linear-gradient(135deg, #ea580c, #fdba74)' },
+                { id: 'abobora', name: 'Abóbora', swatch: 'linear-gradient(135deg, #f26622, #ffb388)' }
+            ];
+            function setTheme(themeId) {
+                document.body.className = '';
+                document.body.classList.add(`theme-${themeId}`);
+                localStorage.setItem('selectedTheme', themeId);
+                // atualiza destaque nos botões da grade
+                document.querySelectorAll('.theme-option').forEach(opt => {
+                    if(opt.dataset.themeId === themeId) opt.classList.add('active');
+                    else opt.classList.remove('active');
+                });
+            }
+            function buildThemeGrid() {
+                const grid = $('#themeGrid');
+                if(!grid) return;
+                grid.innerHTML = '';
+                themes.forEach(t => {
+                    const div = document.createElement('div');
+                    div.className = 'theme-option';
+                    div.dataset.themeId = t.id;
+                    div.innerHTML = `<div class="theme-swatch" style="background: ${t.swatch};"></div>
+                                    <span class="theme-name">${t.name}</span>`;
+                    div.addEventListener('click', () => setTheme(t.id));
+                    grid.appendChild(div);
+                });
+                const saved = localStorage.getItem('selectedTheme') || 'rosa';
+                setTheme(saved);
+            }
+
+            // Navegação abas
+            document.querySelectorAll('.footer-nav button').forEach(btn=>{
+                btn.addEventListener('click',()=>{
+                    document.querySelectorAll('.footer-nav button').forEach(b=>b.classList.remove('active'));
+                    btn.classList.add('active');
+                    let tabId=btn.dataset.tab;
+                    document.querySelectorAll('.tab-content').forEach(tc=>tc.classList.remove('active'));
+                    $(tabId).classList.add('active');
+                    if(tabId==='tabStats') renderFullStats();
+                    if(tabId==='tabSettings'){ 
+                        $('settingCycleLen').value=state.settings.cycleLen; 
+                        $('settingPeriodLen').value=state.settings.periodLen; 
+                        $('settingOvulationDay').value=state.settings.ovulationDay;
+                        buildThemeGrid(); // recria a grade de temas ao abrir configurações
+                    }
+                });
+            });
+
+            loadData(); if(!state.selectedDate) state.selectedDate=todayKey(); renderAll(); buildThemeGrid();
+        })();
+    </script>
+</body>
+</html>
